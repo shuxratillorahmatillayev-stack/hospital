@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tibbiy Klinik Boshqaruv Tizimi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>🏥 Tibbiy Klinik Boshqaruv Tizimi</h1>
+<nav>
+<a href="#" onclick="showPage('doctors')">Shifokorlar</a>
+<a href="#" onclick="showPage('patients')">Bemorlar</a>
+<a href="#" onclick="showPage('diagnosis')">Tashxis</a>
+<a href="#" onclick="showPage('dashboard')">Statistika</a>
+</nav>
+</header>
+
+<section id="home" class="page active">
+<h2>Welcome to Klinikamiz</h2>
+<p>Bemorlar, shifokorlar va tashxislarni boshqarish tizimi</p>
+<button onclick="showPage('doctors')">Boshlash</button>
+</section>
+
+<section id="doctors" class="page">
+<h2>Shifokor qo‘shish</h2>
+<input type="text" id="doctorName" placeholder="Shifokor nomi">
+<input type="text" id="doctorSpec" placeholder="Mutaxassisligi">
+<button onclick="addDoctor()">Qo‘shish</button>
+
+<ul id="doctorList"></ul>
+<button onclick="showPage('patients')">Keyingi: Bemor qo‘shish</button>
+</section>
+
+<section id="patients" class="page">
+<h2>Bemor qo‘shish</h2>
+<input type="text" id="patientName" placeholder="Bemor nomi">
+<input type="number" id="patientAge" placeholder="Yoshi">
+<button onclick="addPatient()">Qo‘shish</button>
+
+<ul id="patientList"></ul>
+<button onclick="showPage('diagnosis')">Keyingi: Tashxis yozish</button>
+</section>
+
+<section id="diagnosis" class="page">
+<h2>Tashxis yozish</h2>
+<select id="selectDoctor"></select>
+<select id="selectPatient"></select>
+<input type="text" id="diagnosisText" placeholder="Tashxis">
+<button onclick="addDiagnosis()">Qo‘shish</button>
+
+<ul id="diagnosisList"></ul>
+<button onclick="showPage('dashboard')">Keyingi: Statistika</button>
+</section>
+
+<section id="dashboard" class="page">
+<h2>Statistik Dashboard</h2>
+<div id="stats"></div>
+<button onclick="showPage('home')">Bosh sahifa</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
